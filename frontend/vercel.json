@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://secret-santa-lemon-seven.vercel.app/api/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
     }
   ]
 }

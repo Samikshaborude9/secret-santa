@@ -34,6 +34,7 @@ Deploy the frontend and backend as separate Vercel projects:
 - Frontend Root Directory: `frontend`; build with `npm run build`, output directory `dist`.
 - Backend Root Directory: `backend`; use the NestJS framework preset and build with `npm run build`. Vercel detects the Nest entry point at `backend/src/main.ts`; keep its `NestFactory` bootstrap and `app.listen()` there. Configure `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `WEB_ORIGIN`, and `UPLOAD_DIR=/tmp/santacircle-uploads` in Vercel.
 - The frontend rewrites `/api/*` to the backend deployment. Set its Vercel `VITE_API_URL` to `/api/v1` and redeploy.
+- The frontend rewrites other paths to `index.html` so React Router routes such as `/app` work on direct visits and OAuth redirects.
 - Set backend `WEB_ORIGIN` to the frontend origin. For Google sign-in through the frontend rewrite, set backend `GOOGLE_CALLBACK_URL` and Google's authorized redirect URI to `https://secret-santa-ui-three.vercel.app/api/v1/auth/google/callback`.
 
 Vercel function storage under `/tmp` is temporary: uploaded photos will not persist across function instances. Use durable object storage for production uploads. Scheduled reminders also need a dedicated scheduler because Vercel functions do not stay running between requests.
