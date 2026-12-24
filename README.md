@@ -29,6 +29,14 @@ The frontend reads its API base URL from `VITE_API_URL` (include `/api/v1`).
 For Vercel, set this variable in the project's Environment Variables and redeploy;
 it is public client-side configuration, not a place for secrets.
 
+## Vercel deployment
+Deploy the frontend and backend as separate Vercel projects:
+- Frontend Root Directory: `frontend`; build with `npm run build`, output directory `dist`.
+- Backend Root Directory: `backend`; build with `npm run build` and configure `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, and `WEB_ORIGIN` in Vercel. The API function handles `/api/v1/*`.
+- Set the frontend's `VITE_API_URL` to the backend deployment URL ending in `/api/v1`, then redeploy the frontend.
+
+Vercel function storage under `/tmp` is temporary: uploaded photos will not persist across function instances. Use durable object storage for production uploads. Scheduled reminders also need a dedicated scheduler because Vercel functions do not stay running between requests.
+
 ## Sign-in
 - **Google**: set `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` in `backend/.env` (callback `http://localhost:4000/api/v1/auth/google/callback`).
 - **Dev login**: with `DEV_LOGIN=true` the login page shows an email form. Never enable in production.
