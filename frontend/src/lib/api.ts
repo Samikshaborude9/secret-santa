@@ -4,7 +4,7 @@ export class ApiError extends Error {
   }
 }
 
-const BASE = '/api/v1';
+const BASE = (import.meta.env.VITE_API_URL || '/api/v1').replace(/\/+$/, '');
 let refreshing: Promise<boolean> | null = null;
 
 async function tryRefresh(): Promise<boolean> {

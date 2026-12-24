@@ -20,9 +20,14 @@ npm run start:dev
 
 # 2. frontend (http://localhost:5173, proxies /api to the backend)
 cd frontend
+cp .env.example .env
 npm install
 npm run dev
 ```
+
+The frontend reads its API base URL from `VITE_API_URL` (include `/api/v1`).
+For Vercel, set this variable in the project's Environment Variables and redeploy;
+it is public client-side configuration, not a place for secrets.
 
 ## Sign-in
 - **Google**: set `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` in `backend/.env` (callback `http://localhost:4000/api/v1/auth/google/callback`).
