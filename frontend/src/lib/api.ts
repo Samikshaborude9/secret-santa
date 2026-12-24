@@ -4,11 +4,11 @@ export class ApiError extends Error {
   }
 }
 
-const BASE = (import.meta.env.VITE_API_URL || '/api/v1').replace(/\/+$/, '');
+export const API_BASE = (import.meta.env.VITE_API_URL || '/api/v1').replace(/\/+$/, '');
 let refreshing: Promise<boolean> | null = null;
 
 async function tryRefresh(): Promise<boolean> {
-  refreshing ??= fetch(`${BASE}/auth/refresh`, { method: 'POST', credentials: 'include' })
+  refreshing ??= fetch(`${API_BASE}/auth/refresh`, { method: 'POST', credentials: 'include' })
     .then((r) => r.ok)
     .catch(() => false)
     .finally(() => setTimeout(() => (refreshing = null), 0));
@@ -21,7 +21,7 @@ async function parse(res: Response) {
 }
 
 export async function api<T = any>(path: string, opts: { method?: string; json?: unknown; form?: FormData } = {}, retried = false): Promise<T> {
-  const res = await fetch(BASE + path, {
+  const res = await fetch(API_BASE + path, {
     method: opts.method ?? (opts.json !== undefined || opts.form ? 'POST' : 'GET'),
     credentials: 'include',
     headers: opts.json !== undefined ? { 'content-type': 'application/json' } : undefined,

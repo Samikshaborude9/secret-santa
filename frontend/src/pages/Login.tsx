@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Snow, Stars } from '@/components/Snow';
 import { Santa } from '@/components/Svg';
-import { api, errMsg } from '@/lib/api';
+import { API_BASE, api, errMsg } from '@/lib/api';
 import { useMe } from '@/lib/hooks';
 import { useToast } from '@/lib/toast';
 
@@ -25,7 +25,7 @@ export default function Login() {
 
   if (me.data) return <Navigate to={returnTo} replace />;
 
-  const google = () => { window.location.href = `/api/v1/auth/google?returnTo=${encodeURIComponent(returnTo)}`; };
+  const google = () => { window.location.href = `${API_BASE}/auth/google?returnTo=${encodeURIComponent(returnTo)}`; };
   const dev = async (e: FormEvent) => {
     e.preventDefault(); setErr(''); setBusy(true);
     try {
