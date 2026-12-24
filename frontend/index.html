@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-motion="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#182B40" />
+    <title>Secret Santa · Make Christmas a little more magical</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎅%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+      <script>
+      // Another app served from this origin (localhost:5173) may have left a PWA service worker behind.
+      // Secret Santa has none, so remove strays and reload once so the real page loads.
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(async (regs) => {
+          if (!regs.length) return;
+          await Promise.all(regs.map((r) => r.unregister()));
+          if (window.caches) await caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k))));
+          location.reload();
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

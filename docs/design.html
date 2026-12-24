@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SantaCircle — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens — mirror of docs/design.md ===== */
+:root{
+  --color-primary:#B82032; --color-primary-hover:#9C1A2A; --color-on-primary:#FFFFFF;
+  --color-secondary:#145C42; --color-secondary-hover:#0F4A35; --color-on-secondary:#FFFFFF;
+  --color-accent:#F5D98B; --color-accent-strong:#E9BE55; --color-on-accent:#182B40;
+  --color-surface:#F7F3E9; --color-surface-raised:#FFFFFF;
+  --color-surface-blush:#FBE4E4; --color-surface-mint:#DFF1E8; --color-surface-ice:#E5F0F9;
+  --color-night:#182B40; --color-night-raised:#223A55; --color-on-night:#F7F3E9;
+  --color-text:#182B40; --color-text-muted:#566678; --color-border:#E4DAC3; --color-focus-ring:#2F6FA8;
+  --color-success:#1F8A5B; --color-warning:#8A5A00; --color-error:#B3261E; --color-info:#2F6FA8;
+
+  --font-display:Fredoka,'Baloo 2',system-ui,sans-serif;
+  --font-body:Nunito,system-ui,sans-serif;
+  --font-hand:Caveat,cursive;
+  --type-display-size:56px; --type-h1-size:40px; --type-h2-size:28px; --type-h3-size:20px;
+  --type-body-size:16px; --type-small-size:14px; --type-caption-size:12px; --type-hand-size:28px;
+
+  --rounded-sm:10px; --rounded-md:16px; --rounded-lg:24px; --rounded-xl:32px; --rounded-full:999px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
+
+  --shadow-sticker:0 4px 0 var(--color-border);
+  --shadow-pillow:0 12px 32px rgba(24,43,64,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-surface);color:var(--color-text);font:500 var(--type-body-size)/1.6 var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);margin:0;line-height:1.15}
+h2{font-size:var(--type-h2-size);font-weight:600}
+h3{font-size:var(--type-h3-size);font-weight:600}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--space-5)}
+section{padding:var(--space-8) 0 var(--space-4)}
+.eyebrow{font-weight:800;font-size:var(--type-caption-size);letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary)}
+.lead{color:var(--color-text-muted);max-width:60ch;margin-top:var(--space-2)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--color-text-muted)}
+.grid{display:grid;gap:var(--space-4)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.sec-head{margin-bottom:var(--space-5)}
+
+/* snow (behind content) */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-10px;color:#fff;opacity:.85;text-shadow:0 0 4px rgba(24,43,64,.25);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0) rotate(360deg)}}
+main,header.top,footer{position:relative;z-index:1}
+
+/* ===== Buttons ===== */
+.btn{--bg:var(--color-primary);--fg:var(--color-on-primary);--edge:#7d1220;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  background:var(--bg);color:var(--fg);border:0;border-radius:var(--rounded-full);
+  padding:14px 28px;height:52px;font:600 var(--type-h3-size)/1 var(--font-display);
+  box-shadow:0 4px 0 var(--edge);transition:transform .12s,box-shadow .12s,background .12s;text-decoration:none}
+.btn:hover,.btn.is-hover{--bg:var(--color-primary-hover);transform:translateY(-1px);box-shadow:0 5px 0 var(--edge)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn.secondary{--bg:var(--color-secondary);--fg:var(--color-on-secondary);--edge:#093325}
+.btn.secondary:hover,.btn.secondary.is-hover{--bg:var(--color-secondary-hover)}
+.btn.gold{--bg:var(--color-accent);--fg:var(--color-on-accent);--edge:var(--color-accent-strong)}
+.btn.gold:hover,.btn.gold.is-hover{--bg:var(--color-accent-strong)}
+.btn.ghost{--bg:var(--color-surface-raised);--fg:var(--color-text);--edge:var(--color-border);height:48px;padding:12px 24px;border:2px solid var(--color-border)}
+.btn.ghost:hover{--bg:var(--color-surface-blush)}
+.btn[disabled]{--bg:var(--color-border);--fg:var(--color-text-muted);--edge:#cfc4aa;cursor:not-allowed;box-shadow:none;transform:none}
+.btn.focus{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+
+/* ===== Inputs / cards / chips ===== */
+.field label{display:block;font-weight:800;font-size:var(--type-small-size);margin-bottom:6px}
+.input{width:100%;height:52px;padding:14px 16px;border-radius:var(--rounded-md);border:2px solid var(--color-border);background:var(--color-surface-raised);font:500 16px var(--font-body);color:var(--color-text)}
+.input:focus{border-color:var(--color-secondary);outline:none;box-shadow:0 0 0 4px rgba(20,92,66,.15)}
+.input.err{border-color:var(--color-error)}
+.help{font-size:13px;margin-top:6px;color:var(--color-text-muted)}
+.help.err{color:var(--color-error);font-weight:700}
+.card{background:var(--color-surface-raised);border:2px solid var(--color-border);border-radius:var(--rounded-lg);padding:var(--space-5);box-shadow:var(--shadow-sticker)}
+.card.pillow{border-color:transparent;box-shadow:var(--shadow-pillow)}
+.card.night{background:var(--color-night);color:var(--color-on-night);border-color:var(--color-night-raised);border-radius:var(--rounded-xl);padding:var(--space-6);box-shadow:none}
+.card.lift{transition:transform .2s}.card.lift:hover{transform:translateY(-4px)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--rounded-full);font-weight:800;font-size:var(--type-small-size);background:var(--color-surface-mint);color:var(--color-secondary)}
+.chip.wait{background:#FFF1CC;color:var(--color-warning)}
+.chip.reveal{background:var(--color-surface-blush);color:var(--color-primary)}
+.chip.info{background:var(--color-surface-ice);color:var(--color-info)}
+.avatar{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;background:var(--color-surface-blush);color:var(--color-primary);font:600 18px var(--font-display)}
+.avatar.mint{background:var(--color-surface-mint);color:var(--color-secondary)}
+.avatar.ice{background:var(--color-surface-ice);color:var(--color-info)}
+.avatar.gold{background:var(--color-accent);color:var(--color-on-accent);box-shadow:0 0 0 3px var(--color-surface-raised),0 0 0 6px var(--color-accent-strong)}
+.gift-tag{display:inline-block;background:var(--color-accent);color:var(--color-on-accent);font:600 var(--type-hand-size)/1.3 var(--font-hand);padding:12px 22px 12px 28px;border-radius:var(--rounded-md) var(--rounded-sm) var(--rounded-sm) var(--rounded-md);transform:rotate(-2deg);position:relative;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.toast{display:inline-flex;gap:10px;align-items:center;background:var(--color-night);color:var(--color-on-night);padding:14px 18px;border-radius:var(--rounded-md);font-size:var(--type-small-size);font-weight:700;box-shadow:var(--shadow-pillow)}
+.tiles{display:flex;gap:10px}
+.tile{width:88px;background:var(--color-night-raised);color:var(--color-on-night);border-radius:var(--rounded-md);padding:14px 8px;text-align:center}
+.tile b{display:block;font:600 var(--type-h1-size)/1 var(--font-display);color:var(--color-accent)}
+.tile span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;opacity:.8}
+.pill-nav{display:inline-flex;gap:4px;background:var(--color-surface-raised);padding:6px;border-radius:var(--rounded-full);box-shadow:var(--shadow-pillow)}
+.pill-nav a{padding:10px 18px;border-radius:var(--rounded-full);font:600 15px var(--font-display);text-decoration:none;color:var(--color-text-muted)}
+.pill-nav a.on{background:var(--color-secondary);color:#fff}
+.pill-nav a:not(.on):hover{background:var(--color-surface-mint);color:var(--color-secondary)}
+
+/* ===== Page header ===== */
+header.top{background:var(--color-night);color:var(--color-on-night);padding:var(--space-7) 0 var(--space-8);position:relative;overflow:hidden}
+.lights{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:14px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:10px;animation:twinkle 2.4s ease-in-out infinite}
+.lights i:nth-child(4n+1){background:#ff5a6e;box-shadow:0 0 14px #ff5a6e}
+.lights i:nth-child(4n+2){background:var(--color-accent);box-shadow:0 0 14px var(--color-accent);animation-delay:.6s}
+.lights i:nth-child(4n+3){background:#58d6a0;box-shadow:0 0 14px #58d6a0;animation-delay:1.2s}
+.lights i:nth-child(4n+4){background:#7cc4ff;box-shadow:0 0 14px #7cc4ff;animation-delay:1.8s}
+@keyframes twinkle{50%{opacity:.35}}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--space-6);align-items:center;margin-top:var(--space-5)}
+.hero h1{font-size:var(--type-display-size);font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--color-accent)}
+.hero p{margin:var(--space-4) 0 var(--space-5);color:#d6dde6;max-width:46ch;font-size:18px}
+.hero .cta{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-5)}
+.stage{position:relative;aspect-ratio:1;max-width:380px;margin-inline:auto;width:100%}
+.stage .moon{position:absolute;inset:6% 6% auto auto;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7da,var(--color-accent));box-shadow:0 0 60px rgba(245,217,139,.5)}
+.stage .hill{position:absolute;left:-10%;right:-10%;bottom:-6%;height:40%;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0}
+.stage .santa{position:absolute;left:50%;bottom:8%;width:62%;transform:translateX(-50%);animation:bob 3.6s ease-in-out infinite}
+.float{position:absolute;font-size:44px;animation:bob 4s ease-in-out infinite}
+.float.a{left:2%;top:26%;animation-delay:.4s}.float.b{right:2%;top:52%;animation-delay:1.1s;font-size:36px}.float.c{left:10%;bottom:6%;animation-delay:1.8s;font-size:32px}
+@keyframes bob{50%{transform:translate(var(--bx,0),-10px)}}
+.stage .santa{--bx:-50%}
+.sleigh{position:absolute;top:70px;left:-160px;font-size:34px;white-space:nowrap;animation:fly 18s linear infinite;pointer-events:none;opacity:.95}
+.sleigh::after{content:"✦ ✧ ✦ ✧";letter-spacing:6px;font-size:14px;color:var(--color-accent);margin-left:6px}
+@keyframes fly{0%{transform:translate(0,0)}100%{transform:translate(calc(100vw + 340px),-50px)}}
+.brand{display:flex;align-items:center;gap:10px;font:700 26px var(--font-display)}
+.brand svg{width:40px;height:40px}
+nav.toprow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.banner{display:inline-block;margin-top:var(--space-4);font-size:13px;color:#aebccc}
+
+/* ===== Swatches etc. ===== */
+.sw{border-radius:var(--rounded-md);overflow:hidden;border:2px solid var(--color-border);background:var(--color-surface-raised)}
+.sw .c{height:84px;padding:12px;font:600 15px var(--font-display);display:flex;align-items:flex-end}
+.sw .m{padding:10px 12px}
+.sw .m b{display:block;font-size:14px}
+.group-label{font-weight:800;margin:var(--space-5) 0 var(--space-3);font-size:14px;color:var(--color-text-muted)}
+.spec{display:grid;grid-template-columns:150px 1fr;gap:var(--space-4);align-items:baseline;padding:var(--space-4) 0;border-bottom:2px dashed var(--color-border)}
+.spec .mono{line-height:1.5}
+.bar{height:20px;background:var(--color-primary);border-radius:var(--rounded-full)}
+.rrow{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-3)}
+.rbox{width:120px;height:72px;background:var(--color-surface-blush);border:2px solid var(--color-primary)}
+
+/* ===== Screens ===== */
+.screen{border-radius:var(--rounded-xl);overflow:hidden;border:2px solid var(--color-border);background:var(--color-surface-raised);box-shadow:var(--shadow-pillow)}
+.bar-top{display:flex;gap:6px;padding:12px 16px;background:#efe8d6}
+.bar-top i{width:10px;height:10px;border-radius:50%;background:#cdbf9f}
+.screen .body{padding:var(--space-5)}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);margin-top:var(--space-4)}
+.dcard{padding:var(--space-4);border-radius:var(--rounded-lg);border:2px solid var(--color-border);background:var(--color-surface)}
+.dcard .emo{font-size:28px}
+.dcard.red{background:var(--color-surface-blush)}.dcard.green{background:var(--color-surface-mint)}.dcard.blue{background:var(--color-surface-ice)}.dcard.gold{background:#FFF1CC}
+.dcard h3{margin:6px 0 2px}
+.dcard small{color:var(--color-text-muted);font-weight:700}
+
+/* reveal stage */
+.reveal{background:radial-gradient(ellipse at 50% 120%,#2c4b6e,var(--color-night) 60%);color:var(--color-on-night);border-radius:var(--rounded-xl);padding:var(--space-7) var(--space-5);text-align:center;position:relative;overflow:hidden;min-height:480px}
+.reveal h2{font-size:34px;margin-bottom:6px}
+.reveal .sub{color:#c3cfdc}
+.giftbox{width:150px;height:150px;margin:var(--space-5) auto;position:relative;cursor:pointer;border:0;background:none;padding:0;display:block}
+.giftbox .base{position:absolute;bottom:0;left:10px;right:10px;height:98px;background:var(--color-primary);border-radius:0 0 14px 14px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.giftbox .base::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:var(--color-accent)}
+.giftbox .lid{position:absolute;top:18px;left:0;right:0;height:46px;background:#cf2a40;border-radius:12px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s;transform-origin:left bottom}
+.giftbox .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:var(--color-accent)}
+.giftbox .lid::after{content:"🎀";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:40px}
+.giftbox:not(.open){animation:wiggle 2.6s ease-in-out infinite}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-4deg)}94%{transform:rotate(4deg)}}
+.giftbox.open .lid{transform:translate(40px,-110px) rotate(28deg);opacity:0}
+.giftbox.open{animation:none}
+.name-reveal{opacity:0;transform:scale(.6) translateY(20px);transition:all .7s cubic-bezier(.3,1.6,.5,1);pointer-events:none;height:0}
+.name-reveal.show{opacity:1;transform:none;pointer-events:auto;height:auto}
+.conf{position:absolute;top:40%;left:50%;width:10px;height:14px;border-radius:2px;animation:burst 1.4s ease-out forwards;pointer-events:none}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:var(--space-5)}
+
+/* dec 25 reveal */
+.tabs{display:inline-flex;background:var(--color-surface-raised);border:2px solid var(--color-border);border-radius:var(--rounded-full);padding:4px;margin-bottom:var(--space-4)}
+.tabs button{border:0;background:none;padding:8px 18px;border-radius:var(--rounded-full);font:700 14px var(--font-body);cursor:pointer;color:var(--color-text-muted)}
+.tabs button[aria-pressed=true]{background:var(--color-night);color:#fff}
+.lock{display:grid;place-items:center;width:84px;height:84px;margin:0 auto var(--space-4);border-radius:50%;background:var(--color-night-raised);font-size:38px;box-shadow:0 0 0 6px rgba(245,217,139,.15)}
+.guess{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:var(--space-4) 0}
+.guess button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--color-night-raised);border:2px solid transparent;border-radius:var(--rounded-md);padding:12px 14px;color:var(--color-on-night);font:700 13px var(--font-body);cursor:pointer;min-width:84px}
+.guess button[aria-pressed=true]{border-color:var(--color-accent);background:#2d4d70}
+.flip{perspective:900px;width:min(340px,100%);height:210px;margin:var(--space-4) auto}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--rounded-lg);display:grid;place-items:center;padding:20px}
+.flip .front{background:var(--color-accent);color:var(--color-on-accent);font:600 30px var(--font-hand)}
+.flip .back{background:var(--color-surface);color:var(--color-text);transform:rotateY(180deg);border:4px solid var(--color-accent)}
+.flip .back .nm{font:700 36px var(--font-hand);color:var(--color-primary)}
+.msg{background:var(--color-surface-blush);border-radius:var(--rounded-md);padding:12px 16px;font-family:var(--font-hand);font-size:24px;margin-top:8px}
+
+/* wishlist letter */
+.letter{background:#fffdf6;background-image:repeating-linear-gradient(transparent 0 35px,#ece3cd 35px 36px);border:2px solid var(--color-border);border-radius:var(--rounded-lg);padding:var(--space-5) var(--space-5) var(--space-5) 56px;font:600 var(--type-hand-size)/36px var(--font-hand);position:relative;transform:rotate(-.6deg);box-shadow:var(--shadow-pillow)}
+.letter::before{content:"";position:absolute;left:36px;top:0;bottom:0;width:2px;background:#f0b4b4}
+.letter .ul{background:linear-gradient(transparent 62%,var(--color-accent) 62%)}
+
+/* gallery */
+.masonry{columns:3 160px;column-gap:12px}
+.ph{break-inside:avoid;margin-bottom:12px;border-radius:var(--rounded-md);padding:10px 10px 28px;background:#fff;box-shadow:var(--shadow-pillow);position:relative}
+.ph .im{border-radius:8px;display:grid;place-items:center;font-size:42px}
+.ph:nth-child(odd){transform:rotate(-1.4deg)}.ph:nth-child(even){transform:rotate(1.2deg)}
+.ph span{position:absolute;bottom:6px;left:12px;font:600 18px var(--font-hand)}
+.empty{text-align:center;padding:var(--space-6) var(--space-4)}
+.empty svg{width:110px}
+
+/* do/dont */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.dd ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dd li{padding:12px 16px 12px 44px;border-radius:var(--rounded-md);position:relative}
+.dd .do li{background:var(--color-surface-mint)}.dd .dont li{background:var(--color-surface-blush)}
+.dd li::before{position:absolute;left:14px;top:12px;font-weight:800}
+.dd .do li::before{content:"✓";color:var(--color-success)}.dd .dont li::before{content:"✕";color:var(--color-error)}
+footer{padding:var(--space-8) 0;text-align:center;color:var(--color-text-muted)}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}.hero h1{font-size:38px}
+  .dd{grid-template-columns:1fr}.spec{grid-template-columns:1fr;gap:8px}
+  .tile{width:68px}.tile b{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #snow{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- reusable mascots -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="santa" viewBox="0 0 140 150">
+      <ellipse cx="70" cy="140" rx="46" ry="8" fill="#000" opacity=".12"/>
+      <path d="M26 138c0-30 20-44 44-44s44 14 44 44z" fill="#B82032"/>
+      <rect x="26" y="126" width="88" height="12" rx="6" fill="#fff"/>
+      <circle cx="70" cy="76" r="38" fill="#FFD9BE"/>
+      <path d="M32 78c0 34 18 52 38 52s38-18 38-52c-10 12-24 14-38 14S42 90 32 78z" fill="#fff"/>
+      <path d="M30 62c4-42 76-42 80 0z" fill="#B82032"/>
+      <rect x="26" y="56" width="88" height="18" rx="9" fill="#fff"/>
+      <circle cx="112" cy="30" r="10" fill="#fff"/>
+      <path d="M96 34c14-6 20 4 16 14" stroke="#B82032" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <circle cx="112" cy="46" r="10" fill="#fff"/>
+      <circle cx="56" cy="82" r="4.5" fill="#182B40"/><circle cx="84" cy="82" r="4.5" fill="#182B40"/>
+      <circle cx="57.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="85.5" cy="80.5" r="1.4" fill="#fff"/>
+      <circle cx="48" cy="92" r="6" fill="#FF9A9E" opacity=".7"/><circle cx="92" cy="92" r="6" fill="#FF9A9E" opacity=".7"/>
+      <ellipse cx="70" cy="90" rx="6" ry="5" fill="#F4B79A"/>
+      <path d="M60 100q10 8 20 0" stroke="#B82032" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="snowman" viewBox="0 0 120 150">
+      <ellipse cx="60" cy="144" rx="40" ry="6" fill="#000" opacity=".1"/>
+      <circle cx="60" cy="104" r="36" fill="#fff" stroke="#cfe0ee" stroke-width="3"/>
+      <circle cx="60" cy="52" r="26" fill="#fff" stroke="#cfe0ee" stroke-width="3"/>
+      <rect x="36" y="32" width="48" height="8" rx="4" fill="#145C42"/>
+      <rect x="44" y="12" width="32" height="24" rx="6" fill="#145C42"/>
+      <rect x="44" y="28" width="32" height="6" fill="#B82032"/>
+      <circle cx="51" cy="50" r="3.5" fill="#182B40"/><circle cx="69" cy="50" r="3.5" fill="#182B40"/>
+      <path d="M60 56l16 4-16 4z" fill="#F08A24"/>
+      <path d="M38 72q22 12 44 0" stroke="#B82032" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <circle cx="60" cy="98" r="3" fill="#182B40"/><circle cx="60" cy="112" r="3" fill="#182B40"/>
+      <path d="M26 96l-16-10M94 96l16-10" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="snow" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="lights" aria-hidden="true"></div>
+  <div class="sleigh" aria-hidden="true">🦌🦌🛷</div>
+  <div class="wrap">
+    <nav class="toprow">
+      <div class="brand"><svg viewBox="0 0 140 150" aria-hidden="true"><use href="#santa"/></svg> SantaCircle</div>
+      <div class="pill-nav" aria-label="Example navigation"><a class="on" href="#">Home</a><a href="#">Circles</a><a href="#">Santa</a><a href="#">Memories</a><a href="#">Me</a></div>
+    </nav>
+    <div class="hero">
+      <div>
+        <div class="eyebrow" style="color:var(--color-accent)">Design system · v alpha</div>
+        <h1>Make Christmas a little more <em>magical</em>.</h1>
+        <p>Bring your team together, swap surprises, and keep the memories. Meet SantaCircle — a cosy Christmas village for Secret Santa.</p>
+        <div class="cta">
+          <a class="btn" href="#screens">Create your Secret Santa</a>
+          <a class="btn ghost" href="#screens">Join a circle</a>
+        </div>
+        <div class="tiles" id="cd" aria-label="Countdown to Christmas">
+          <div class="tile"><b id="d">00</b><span>days</span></div>
+          <div class="tile"><b id="h">00</b><span>hours</span></div>
+          <div class="tile"><b id="m">00</b><span>mins</span></div>
+          <div class="tile"><b id="s">00</b><span>secs</span></div>
+        </div>
+        <span class="banner">This page is the human mirror of <code>docs/design.md</code>. Tokens above drive everything below.</span>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="moon"></div><div class="hill"></div>
+        <span class="float a">🎁</span><span class="float b">⭐</span><span class="float c">🍬</span>
+        <svg class="santa" viewBox="0 0 140 150"><use href="#santa"/></svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- COLORS -->
+<section id="colors">
+  <div class="sec-head"><div class="eyebrow">01</div><h2>Colors</h2><p class="lead">Your Christmas palette, given jobs. Red for the one action that matters, green for navigation and "yes", gold for sparkle, cream for calm.</p></div>
+  <div class="group-label">Brand</div>
+  <div class="grid g4" id="sw-brand"></div>
+  <div class="group-label">Surfaces</div>
+  <div class="grid g4" id="sw-surface"></div>
+  <div class="group-label">Night (hero · reveal · Dec 25)</div>
+  <div class="grid g4" id="sw-night"></div>
+  <div class="group-label">Text &amp; lines</div>
+  <div class="grid g4" id="sw-text"></div>
+  <div class="group-label">Semantic status (always paired with an icon or word)</div>
+  <div class="grid g4" id="sw-sem"></div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section id="type">
+  <div class="sec-head"><div class="eyebrow">02</div><h2>Typography</h2><p class="lead">Fredoka for friendly headings, Nunito for easy reading, Caveat only for human-written moments.</p></div>
+  <div class="card">
+    <div class="spec"><div class="mono">display<br>Fredoka 700 · 56/1.05<br>-0.01em</div><div style="font:700 56px/1.05 var(--font-display);letter-spacing:-.01em">Ho ho ho, you're in!</div></div>
+    <div class="spec"><div class="mono">h1<br>Fredoka 600 · 40/1.15</div><div style="font:600 40px/1.15 var(--font-display)">Your Christmas Villages</div></div>
+    <div class="spec"><div class="mono">h2<br>Fredoka 600 · 28/1.2</div><div style="font:600 28px/1.2 var(--font-display)">Santa's workshop is getting busy</div></div>
+    <div class="spec"><div class="mono">h3<br>Fredoka 600 · 20/1.3</div><div style="font:600 20px/1.3 var(--font-display)">Development Elves · 12 helpers</div></div>
+    <div class="spec"><div class="mono">body<br>Nunito 500 · 16/1.6</div><div>Pick a name, set a budget and let the elves handle the matching. Nobody sees who got whom — not even you, admin.</div></div>
+    <div class="spec"><div class="mono">body-small<br>Nunito 500 · 14/1.5</div><div style="font-size:14px">Deadline to join: 15 December, 6:00 pm</div></div>
+    <div class="spec"><div class="mono">caption<br>Nunito 800 · 12 · +0.08em</div><div style="font:800 12px/1.3 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary)">Gift exchange · 25 Dec</div></div>
+    <div class="spec" style="border:0"><div class="mono">handwriting<br>Caveat 600 · 28/1.3</div><div style="font:600 28px/1.3 var(--font-hand)">Dear Santa, this Christmas I would love…</div></div>
+  </div>
+</section>
+
+<!-- SPACING / RADIUS / ELEVATION -->
+<section id="layout">
+  <div class="sec-head"><div class="eyebrow">03 · 04 · 05</div><h2>Spacing, radius &amp; depth</h2></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-bottom:12px">Spacing (8px rhythm)</h3>
+      <div id="spacing"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">Radius — everything is round</h3>
+      <div class="rrow"><div class="rbox" style="border-radius:var(--rounded-sm)"></div><span class="mono">sm · 10px — tiny insets</span></div>
+      <div class="rrow"><div class="rbox" style="border-radius:var(--rounded-md)"></div><span class="mono">md · 16px — inputs, tiles</span></div>
+      <div class="rrow"><div class="rbox" style="border-radius:var(--rounded-lg)"></div><span class="mono">lg · 24px — cards</span></div>
+      <div class="rrow"><div class="rbox" style="border-radius:var(--rounded-xl)"></div><span class="mono">xl · 32px — hero / reveal stage</span></div>
+      <div class="rrow"><div class="rbox" style="border-radius:var(--rounded-full)"></div><span class="mono">full · pill — buttons, chips</span></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:var(--space-4)">
+    <div class="card"><h3>Sticker depth</h3><p class="help">2px border + <span class="mono">0 4px 0</span> edge. Buttons and key cards; presses down on click.</p></div>
+    <div class="card pillow"><h3>Pillow depth</h3><p class="help">Soft diffuse shadow. Modals, nav pill, toasts, floating things.</p></div>
+    <div class="card night" style="padding:var(--space-5)"><h3>Night depth</h3><p class="help" style="color:#c3cfdc">Lighter raised surface + warm glow instead of shadow.</p></div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section id="components">
+  <div class="sec-head"><div class="eyebrow">06</div><h2>Components</h2><p class="lead">Every state is rendered live — hover and focus are shown pre-applied so you can see them without interaction.</p></div>
+
+  <div class="group-label">Buttons</div>
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+    <button class="btn">Primary</button>
+    <button class="btn is-hover">Primary · hover</button>
+    <button class="btn focus">Primary · focus</button>
+    <button class="btn secondary">Secondary</button>
+    <button class="btn gold">Gold ✨</button>
+    <button class="btn ghost">Ghost</button>
+    <button class="btn" disabled>Disabled</button>
+  </div>
+
+  <div class="group-label">Inputs</div>
+  <div class="grid g3">
+    <div class="field"><label for="i1">Your name</label><input id="i1" class="input" placeholder="e.g. Maya"><div class="help">Default</div></div>
+    <div class="field"><label for="i2">Circle invite code</label><input id="i2" class="input" value="NORTH-POLE-24" style="border-color:var(--color-secondary);box-shadow:0 0 0 4px rgba(20,92,66,.15)"><div class="help">Focused</div></div>
+    <div class="field"><label for="i3">Gift budget</label><input id="i3" class="input err" value="abc"><div class="help err">⚠ Enter a number, like 25.</div></div>
+  </div>
+
+  <div class="group-label">Chips, avatars, tags, toast</div>
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+    <span class="chip">✓ Joined</span><span class="chip wait">⏳ Waiting</span><span class="chip reveal">🎁 Matched</span><span class="chip info">📅 25 Dec</span>
+    <span class="avatar">MK</span><span class="avatar mint">RJ</span><span class="avatar ice">AS</span><span class="avatar gold">🎅</span>
+    <span class="gift-tag">For: Rohan</span>
+    <span class="toast">🎄 Ho ho ho! Wishlist saved.</span>
+  </div>
+
+  <div class="group-label">Cards</div>
+  <div class="grid g3">
+    <div class="card lift"><div class="chip">Dev Elves</div><h3 style="margin-top:12px">Office Secret Santa</h3><p class="help">12 helpers · budget $25 · reveal 25 Dec</p></div>
+    <div class="card pillow"><h3>Pillow card</h3><p class="help">For popovers, menus and modals.</p></div>
+    <div class="card night" style="padding:var(--space-5)"><h3>Night card</h3><p class="help" style="color:#c3cfdc">For hero, reveal and countdown stages.</p></div>
+  </div>
+
+  <div class="group-label">Mascots &amp; empty state</div>
+  <div class="grid g3">
+    <div class="card empty"><svg viewBox="0 0 120 150"><use href="#snowman"/></svg><h3>Waiting for Christmas memories!</h3><p class="help">Upload the first photo to start the scrapbook.</p><button class="btn secondary" style="margin-top:12px;height:44px;padding:10px 20px;font-size:17px">Add a photo</button></div>
+    <div class="card empty"><svg viewBox="0 0 140 150"><use href="#santa"/></svg><h3>Ho ho ho! Welcome back</h3><p class="help">Login success · Santa appears here for a moment only.</p></div>
+    <div class="card empty"><div style="font-size:64px;line-height:1">🧝</div><h3>An elf is on it…</h3><p class="help">Loading: "The elves are preparing your gift exchange…"</p></div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section id="screens">
+  <div class="sec-head"><div class="eyebrow">07</div><h2>Key screens</h2><p class="lead">The design system applied. Try the gift and the Dec 25 reveal — they are interactive.</p></div>
+
+  <div class="group-label">Dashboard — Santa's Workshop</div>
+  <div class="screen"><div class="bar-top"><i></i><i></i><i></i></div>
+    <div class="body">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div><div class="eyebrow">Santa's workshop is getting busy</div><h2>Hi Maya 👋</h2></div>
+        <button class="btn">+ Prepare a celebration</button>
+      </div>
+      <div class="dash">
+        <div class="dcard red"><div class="emo">🏡</div><h3>Christmas Villages</h3><small>2 circles</small></div>
+        <div class="dcard green"><div class="emo">🧝</div><h3>Elf Teams</h3><small>5 teams</small></div>
+        <div class="dcard gold"><div class="emo">🎁</div><h3>Gift Exchanges</h3><small>1 live · reveal 25 Dec</small></div>
+        <div class="dcard blue"><div class="emo">📸</div><h3>Memories</h3><small>48 photos from 2025</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-label">Assignment reveal — "Unwrap your gift" (after matching, private to you)</div>
+  <div class="reveal" id="stage">
+    <div class="eyebrow" style="color:var(--color-accent)">The elves have finished</div>
+    <h2>Your Secret Santa surprise is ready!</h2>
+    <p class="sub" id="stageSub">Tap the gift to see who you're spoiling this year.</p>
+    <button class="giftbox" id="gift" aria-label="Unwrap your gift"><span class="lid"></span><span class="base"></span></button>
+    <div class="name-reveal" id="nm">
+      <div class="sub">You're Secret Santa for</div>
+      <div class="gift-tag" style="font-size:44px;margin:10px 0 18px">Rohan Jadhav</div><br>
+      <button class="btn gold">View their wishlist</button>
+    </div>
+    <div class="steps"><button class="btn ghost" id="again" style="height:40px;font-size:15px;padding:8px 18px">↺ Replay</button></div>
+  </div>
+
+  <div class="group-label">25 December — "Who was your Secret Santa?"</div>
+  <div class="tabs" role="group" aria-label="Preview state">
+    <button aria-pressed="true" data-s="locked">Before 25 Dec</button>
+    <button aria-pressed="false" data-s="guess">Guess mode</button>
+    <button aria-pressed="false" data-s="day">On 25 Dec 🎄</button>
+  </div>
+  <div class="reveal" id="dec25" style="min-height:520px">
+    <div id="s-locked">
+      <div class="lock">🔒</div>
+      <h2>Your Santa is still a secret</h2>
+      <p class="sub">Unlocks on 25 December at 00:00. Until then — only the elves know.</p>
+      <div class="tiles" style="justify-content:center;margin-top:20px">
+        <div class="tile"><b class="cdd">00</b><span>days</span></div><div class="tile"><b class="cdh">00</b><span>hours</span></div><div class="tile"><b class="cdm">00</b><span>mins</span></div>
+      </div>
+      <div style="margin-top:22px"><button class="btn gold" data-go="guess">Guess your Santa 🕵️</button></div>
+    </div>
+    <div id="s-guess" hidden>
+      <h2>Who do you think it is?</h2>
+      <p class="sub">Make a guess now — you'll find out on Christmas if you were right.</p>
+      <div class="guess" id="guessRow">
+        <button aria-pressed="false"><span class="avatar">AS</span>Aanya</button>
+        <button aria-pressed="false"><span class="avatar mint">KP</span>Karan</button>
+        <button aria-pressed="false"><span class="avatar ice">NG</span>Neha</button>
+        <button aria-pressed="false"><span class="avatar">SB</span>Sam</button>
+      </div>
+      <button class="btn" id="lockGuess">Lock in my guess</button>
+      <p class="sub" id="guessMsg" style="margin-top:12px"></p>
+    </div>
+    <div id="s-day" hidden>
+      <div class="eyebrow" style="color:var(--color-accent)">Merry Christmas, Maya! 🎄</div>
+      <h2>Your gift came from…</h2>
+      <p class="sub">Tap the card to find out who has been spoiling you.</p>
+      <div class="flip" id="flip" role="button" tabindex="0" aria-label="Reveal your Secret Santa">
+        <div class="flip-in">
+          <div class="face front">Tap to reveal 🎁</div>
+          <div class="face back"><div><div class="mono" style="text-align:center">your Secret Santa was</div><div class="nm" style="text-align:center">Karan Patel</div><div style="text-align:center;margin-top:6px"><span class="chip">🎯 You guessed right!</span></div></div></div>
+        </div>
+      </div>
+      <div id="afterFlip" hidden>
+        <div class="msg">“Hope the mug keeps your coffee hot — Merry Christmas! 🎅” <span style="font-size:15px;font-family:var(--font-body)">· anonymous note</span></div>
+        <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn gold">Say thank you 💌</button><button class="btn ghost">Share to Memories 📸</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group-label">Wishlist — Dear Santa</div>
+  <div class="grid g2">
+    <div class="letter">Dear Santa,<br>this Christmas I would love <span class="ul">a cosy blanket</span>, a good <span class="ul">notebook</span>, and anything with <span class="ul">cats</span> 🐱<br>Budget-friendly idea: <span class="ul">hot chocolate</span> ☕</div>
+    <div class="card">
+      <h3>Memories — scrapbook</h3>
+      <div class="masonry" style="margin-top:14px">
+        <div class="ph"><div class="im" style="height:96px;background:var(--color-surface-blush)">🎄</div><span>Tree lighting</span></div>
+        <div class="ph"><div class="im" style="height:70px;background:var(--color-surface-mint)">🎁</div><span>My gift!</span></div>
+        <div class="ph"><div class="im" style="height:110px;background:#FFF1CC">🍪</div><span>Cookie swap</span></div>
+        <div class="ph"><div class="im" style="height:80px;background:var(--color-surface-ice)">⛄</div><span>Team photo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOS & DONTS -->
+<section id="rules">
+  <div class="sec-head"><div class="eyebrow">08</div><h2>Do's and don'ts</h2></div>
+  <div class="dd">
+    <div class="do"><h3 style="margin-bottom:12px">Do</h3><ul>
+      <li>One red primary action per screen; green for confirm and navigation.</li>
+      <li>Keep snow behind content; pause it for reduced-motion.</li>
+      <li>Give every animation a static fallback and a skip control.</li>
+      <li>Keep Christmas copy warm and short.</li>
+      <li>Pair status colours with icons/words; touch targets ≥ 44px.</li>
+      <li>Handwriting font only for names, tags and the wishlist letter.</li></ul></div>
+    <div class="dont"><h3 style="margin-bottom:12px">Don't</h3><ul>
+      <li>Put Santa, reindeer and elves on every screen.</li>
+      <li>Place decoration over forms, tables or buttons.</li>
+      <li>Reveal a Secret Santa anywhere before the 25 Dec moment — UI, URL, email or API.</li>
+      <li>Mix illustration styles or add gradients to mascots.</li>
+      <li>Use more than two festive accents in one component.</li>
+      <li>Rely on motion to carry meaning, or autoplay sound.</li></ul></div>
+  </div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">🎄 SantaCircle design system · mirror of <code>docs/design.md</code></div></footer>
+
+<script>
+(function(){
+  const css = getComputedStyle(document.documentElement);
+  const v = n => css.getPropertyValue(n).trim();
+  // swatches generated from the CSS tokens so page == tokens
+  const groups = {
+    'sw-brand':[['primary','on-primary'],['primary-hover','on-primary'],['secondary','on-secondary'],['secondary-hover','on-secondary'],['accent','on-accent'],['accent-strong','on-accent']],
+    'sw-surface':[['surface','text'],['surface-raised','text'],['surface-blush','text'],['surface-mint','text'],['surface-ice','text']],
+    'sw-night':[['night','on-night'],['night-raised','on-night'],['on-night','night']],
+    'sw-text':[['text','surface'],['text-muted','surface'],['border','text'],['focus-ring','surface-raised']],
+    'sw-sem':[['success','surface-raised'],['warning','surface-raised'],['error','surface-raised'],['info','surface-raised']]
+  };
+  for(const id in groups){
+    const el = document.getElementById(id);
+    groups[id].forEach(([t,on])=>{
+      const d=document.createElement('div'); d.className='sw';
+      d.innerHTML=`<div class="c" style="background:var(--color-${t});color:var(--color-${on});${t==='surface-raised'||t==='surface'?'border-bottom:2px solid var(--color-border)':''}">Aa · ${on}</div><div class="m"><b>${t}</b><span class="mono">${v('--color-'+t)}</span></div>`;
+      el.appendChild(d);
+    });
+  }
+  // spacing
+  const sp = document.getElementById('spacing');
+  [1,2,3,4,5,6,7,8,9].forEach(n=>{
+    const px = v('--space-'+n);
+    sp.insertAdjacentHTML('beforeend',`<div style="display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;margin-bottom:8px"><span class="mono">space-${n} · ${px}</span><div class="bar" style="width:${px};min-width:4px"></div></div>`);
+  });
+  // lights + snow
+  const L=document.querySelector('.lights'); for(let i=0;i<28;i++) L.appendChild(document.createElement('i'));
+  const snow=document.getElementById('snow');
+  for(let i=0;i<46;i++){
+    const f=document.createElement('span'); f.className='flake'; f.textContent=Math.random()>.5?'❄':'•';
+    const s=8+Math.random()*16; f.style.cssText=`left:${Math.random()*100}%;font-size:${s}px;--dx:${(Math.random()*80-40)}px;animation-duration:${8+Math.random()*14}s;animation-delay:-${Math.random()*20}s;opacity:${.35+s/40}`;
+    snow.appendChild(f);
+  }
+  // countdown to 25 Dec (this year, or next if passed)
+  function target(){const n=new Date();let t=new Date(n.getFullYear(),11,25,0,0,0);if(n>t)t=new Date(n.getFullYear()+1,11,25);return t}
+  function tick(){
+    let ms=target()-new Date(); const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    const p=x=>String(x).padStart(2,'0');
+    d_.textContent=p(d);h_.textContent=p(h);m_.textContent=p(m);s_.textContent=p(s);
+    document.querySelectorAll('.cdd').forEach(e=>e.textContent=p(d));
+    document.querySelectorAll('.cdh').forEach(e=>e.textContent=p(h));
+    document.querySelectorAll('.cdm').forEach(e=>e.textContent=p(m));
+  }
+  const d_=document.getElementById('d'),h_=document.getElementById('h'),m_=document.getElementById('m'),s_=document.getElementById('s');
+  tick(); setInterval(tick,1000);
+
+  // confetti
+  function confetti(host){
+    const colors=['#B82032','#F5D98B','#145C42','#fff','#7cc4ff'];
+    for(let i=0;i<46;i++){
+      const c=document.createElement('i'); c.className='conf';
+      c.style.cssText=`background:${colors[i%5]};--x:${(Math.random()*520-260)}px;--y:${(Math.random()*-260-30)}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.15}s`;
+      host.appendChild(c); setTimeout(()=>c.remove(),1700);
+    }
+  }
+  // gift unwrap
+  const gift=document.getElementById('gift'),nm=document.getElementById('nm'),stage=document.getElementById('stage'),sub=document.getElementById('stageSub');
+  function unwrap(){ if(gift.classList.contains('open'))return; gift.classList.add('open'); confetti(stage); setTimeout(()=>{nm.classList.add('show');sub.textContent='You’ve been assigned someone special 🎅';},500)}
+  gift.addEventListener('click',unwrap);
+  document.getElementById('again').addEventListener('click',()=>{gift.classList.remove('open');nm.classList.remove('show');sub.textContent='Tap the gift to see who you’re spoiling this year.'});
+
+  // Dec 25 states
+  const states={locked:'s-locked',guess:'s-guess',day:'s-day'};
+  function show(k){
+    for(const s in states) document.getElementById(states[s]).hidden = s!==k;
+    document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+  }
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+  document.querySelectorAll('#guessRow button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#guessRow button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+  }));
+  document.getElementById('lockGuess').addEventListener('click',()=>{
+    const g=document.querySelector('#guessRow [aria-pressed=true]');
+    document.getElementById('guessMsg').textContent=g?'Guess locked 🔒 — see you on Christmas!':'Pick a name first 🙂';
+  });
+  const flip=document.getElementById('flip'),after=document.getElementById('afterFlip'),d25=document.getElementById('dec25');
+  function doFlip(){ if(flip.classList.contains('on'))return; flip.classList.add('on'); setTimeout(()=>{confetti(d25);after.hidden=false},800)}
+  flip.addEventListener('click',doFlip);
+  flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();doFlip()}});
+})();
+</script>
+</body>
+</html>

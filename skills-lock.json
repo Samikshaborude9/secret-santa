@@ -1,0 +1,75 @@
+{
+  "skills": {
+    "build-loop-claude-code": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "bb80041556b1912f7bf587be5841ad01515b5c7ae7217dcfe1667260df2eacb6",
+      "skillPath": "skills/build-loop-claude-code/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "build-loop-codex": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "32bb7a8b291666ee26ea0d4e793c057064bc62db276039652222e93e99595302",
+      "skillPath": "skills/build-loop-codex/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "build-loop-cursor": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "416206de61a8499fa52fb81775fab89b0a95e74637d24a31272ee96482fc4191",
+      "skillPath": "skills/build-loop-cursor/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "build-mvp": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "be472d09501dc8539c70899ec9bfb88f6056fbb388e5187d4e0cbc1a3bdda360",
+      "skillPath": "skills/build-mvp/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "design-better": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "06eb114d44ee9a193b33fcf08c4f669c012571440c1dc45f487eaa6e32b28e5c",
+      "skillPath": "skills/design-better/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "e5aeff62103652e023a5b32874be66a069463294054547731eda4eba955fe217",
+      "skillPath": "skills/design-system/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "idea-generator": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "d53fdcfbeb8e542c891a3c3d660edc69b62f428c50add27dc305b1cbe97cdb62",
+      "skillPath": "skills/idea-generator/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "idea-validator": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "a819771b246f68c2943e1962bb41d22e2b15c1389a4202c02626c4a688e8fcb8",
+      "skillPath": "skills/idea-validator/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "launch-checklist": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "5885748c46dbcfa089a79e6e4535d3a80608b02cf67438fb4635ff9be245fa56",
+      "skillPath": "skills/launch-checklist/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    },
+    "product-planner": {
+      "commit": "fb74cac0fc9d2d0ed920432ae64630b011029f9b",
+      "computedHash": "f5cc72e79d43c6bf6a2853356819ad8a6bd30f5421c1510cc0589bdea43fa82e",
+      "skillPath": "skills/product-planner/SKILL.md",
+      "source": "BuildGreatProducts/builder-os",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

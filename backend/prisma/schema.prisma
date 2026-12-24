@@ -1,0 +1,254 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+  relationMode = "prisma"
+}
+
+enum CircleType {
+  COMPANY
+  TEAM
+  FRIENDS
+  FAMILY
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum EventStatus {
+  DRAFT
+  OPEN
+  MATCHED
+  REVEALED
+  CLOSED
+}
+
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+enum WishKind {
+  GIFT_IDEA
+  LIKE
+  HOBBY
+  LINK
+  NOTE
+}
+
+enum MemoryKind {
+  PHOTO
+  GIFT_RECEIVED
+  GIFT_GIVEN
+  DECOR
+  TEAM
+}
+
+model User {
+  id          String   @id @default(cuid())
+  googleId    String?  @unique
+  email       String   @unique
+  name        String
+  avatarUrl   String?
+  remindersOn Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  memberships   CircleMember[]
+  participants  Participant[]
+  wishlistItems WishlistItem[]
+  memories      Memory[]
+  collages      Collage[]
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+}
+
+model Circle {
+  id          String     @id @default(cuid())
+  name        String
+  type        CircleType
+  logoUrl     String?
+  description String?
+  slug        String     @unique
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  members     CircleMember[]
+  invitations Invitation[]
+  events      SecretSantaEvent[]
+  memories    Memory[]
+  collages    Collage[]
+}
+
+model CircleMember {
+  circleId  String
+  userId    String
+  role      MemberRole @default(MEMBER)
+  createdAt DateTime   @default(now())
+  circle    Circle     @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([circleId, userId])
+}
+
+model Invitation {
+  id          String       @id @default(cuid())
+  circleId    String
+  email       String?
+  tokenHash   String       @unique
+  status      InviteStatus @default(PENDING)
+  expiresAt   DateTime
+  invitedById String
+  createdAt   DateTime     @default(now())
+  circle      Circle       @relation(fields: [circleId], references: [id], onDelete: Cascade)
+
+}
+
+model SecretSantaEvent {
+  id               String      @id @default(cuid())
+  circleId         String
+  title            String
+  budgetMin        Int?
+  budgetMax        Int?
+  currency         String      @default("INR")
+  joinDeadline     DateTime
+  exchangeDate     DateTime?
+  revealAt         DateTime
+  timezone         String      @default("Asia/Kolkata")
+  allowEarlyReveal Boolean     @default(false)
+  status           EventStatus @default(DRAFT)
+  matchedAt        DateTime?
+  revealNotifiedAt DateTime?
+  reminderSentAt   DateTime?
+  createdById      String
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  circle       Circle        @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  participants Participant[]
+  exclusions   Exclusion[]
+  assignments  Assignment[]
+  guesses      Guess[]
+  notes        GiftNote[]
+  memories     Memory[]
+
+}
+
+model Participant {
+  id             String    @id @default(cuid())
+  eventId        String
+  userId         String
+  confirmedAt    DateTime?
+  openedAt       DateTime?
+  revealOpenedAt DateTime?
+  createdAt      DateTime  @default(now())
+  event          SecretSantaEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+}
+
+model Exclusion {
+  eventId        String
+  participantAId String
+  participantBId String
+  event          SecretSantaEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, participantAId, participantBId])
+}
+
+// PRIVATE. Only ever read through AssignmentsService visibility rules.
+model Assignment {
+  id          String   @id @default(cuid())
+  eventId     String
+  giverId     String
+  recipientId String
+  createdAt   DateTime @default(now())
+  event       SecretSantaEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, giverId])
+  @@unique([eventId, recipientId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  kind      WishKind @default(GIFT_IDEA)
+  text      String
+  url       String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+}
+
+model Guess {
+  id                   String @id @default(cuid())
+  eventId              String
+  participantId        String
+  guessedParticipantId String
+  event                SecretSantaEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, participantId])
+}
+
+model GiftNote {
+  id      String @id @default(cuid())
+  eventId String
+  giverId String
+  body    String
+  event   SecretSantaEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, giverId])
+}
+
+model Memory {
+  id         String     @id @default(cuid())
+  circleId   String
+  eventId    String?
+  uploaderId String
+  kind       MemoryKind @default(PHOTO)
+  filePath   String // relative to UPLOAD_DIR, e.g. circles/<id>/2026/<uuid>.webp
+  width      Int?
+  height     Int?
+  caption    String?
+  year       Int
+  createdAt  DateTime   @default(now())
+  circle     Circle     @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  event      SecretSantaEvent? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  uploader   User       @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+
+}
+
+model Collage {
+  id          String   @id @default(cuid())
+  circleId    String
+  createdById String
+  title       String
+  layout      String
+  stateJson   Json?
+  filePath    String?
+  year        Int
+  createdAt   DateTime @default(now())
+  circle      Circle   @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  createdBy   User     @relation(fields: [createdById], references: [id], onDelete: Cascade)
+
+}
