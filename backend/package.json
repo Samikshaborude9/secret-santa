@@ -60,7 +60,6 @@
     "@types/passport-google-oauth20": "^2.0.17",
     "@types/passport-jwt": "^4.0.2",
     "@types/supertest": "^7.2.1",
-    "@vercel/node": "^44.0.0",
     "jest": "^29.7.0",
     "prisma": "^6.19.3",
     "supertest": "^7.3.2",
