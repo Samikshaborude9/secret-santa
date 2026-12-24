@@ -1,9 +1,13 @@
 import { tmpdir } from 'os';
-import { join, resolve, sep } from 'path';
+import { isAbsolute, join, resolve, sep } from 'path';
 
 /** Absolute path of the folder user uploads are stored in (backend/uploads by default). */
 export function uploadRoot(): string {
-  const root = process.env.UPLOAD_DIR ?? (process.env.VERCEL ? join(tmpdir(), 'santacircle-uploads') : 'uploads');
+  const onVercel = Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.cwd().startsWith('/var/task'));
+  const configured = process.env.UPLOAD_DIR;
+  const root = onVercel && (!configured || !isAbsolute(configured))
+    ? join(tmpdir(), 'santacircle-uploads')
+    : configured ?? 'uploads';
   return resolve(process.cwd(), root);
 }
 
