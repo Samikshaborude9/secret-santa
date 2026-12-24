@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { createApp } from '../src/app';
+import { createApp } from '../src/nest-app-factory';
 
 let appPromise: ReturnType<typeof createApp> | undefined;
 

@@ -1,4 +1,4 @@
-import { createApp } from './app';
+import { createApp } from './nest-app-factory';
 
 async function bootstrap() {
   const app = await createApp();
